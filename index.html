@@ -294,8 +294,8 @@
     font-family:var(--font-mono); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase;
     color:var(--copper); margin:0 0 .7rem;
   }
-  .featured-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; }
-  @media (max-width:900px){ .featured-grid{ grid-template-columns:1fr; } }
+  .featured-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:.9rem; margin-top:.9rem; }
+  @media (max-width:700px){ .featured-grid{ grid-template-columns:1fr; } }
   .feat{
     display:flex; flex-direction:column; gap:.35rem; text-decoration:none; color:inherit;
     border:1px solid var(--line); border-top:2px solid var(--copper); border-radius:3px;
@@ -309,7 +309,7 @@
 
   /* 3D HEMT teaser */
   .hemt3d{
-    display:grid; grid-template-columns:1.25fr 1fr; margin-top:.9rem; text-decoration:none; color:#EBEFF4;
+    display:grid; grid-template-columns:1.25fr 1fr; text-decoration:none; color:#EBEFF4;
     background:#070d18; border:1px solid rgba(222,156,78,.35); border-radius:3px; overflow:hidden; position:relative;
     transition:transform .15s ease, border-color .15s ease, box-shadow .25s ease;
   }
@@ -598,13 +598,16 @@
 
       <div class="featured" aria-labelledby="featuredHead">
         <p class="featured-head" id="featuredHead">Start here &middot; three featured projects</p>
+        <a class="hemt3d" href="hemt-gates-3d.html">
+          <video class="hemt3d-media" src="assets/hemt-gates-loop.mp4" poster="assets/hemt-gates-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <span class="hemt3d-copy">
+            <span class="hemt3d-tag"><span class="hemt3d-dot"></span>3D &middot; paper under review</span>
+            <span class="hemt3d-title">Three HEMT gates from my paper, in 3D</span>
+            <span class="hemt3d-line">Switch between the recessed, &pi; and N&pi; gates, then move or shorten the gate. Built from the geometry I simulated in Silvaco ATLAS.</span>
+            <span class="feat-cta">Open the 3D model &rarr;</span>
+          </span>
+        </a>
         <div class="featured-grid">
-          <a class="feat" href="hemt-design-space.html">
-            <span class="feat-tag">Device physics</span>
-            <span class="feat-title">AlGaN/GaN HEMT design-space search</span>
-            <span class="feat-line">432 designs searched; the Pareto front recovers the power-HEMT design rule on its own.</span>
-            <span class="feat-cta">Read the write-up &rarr;</span>
-          </a>
           <a class="feat" href="rv32i-core.html">
             <span class="feat-tag">Digital design / VLSI</span>
             <span class="feat-title">RV32I RISC-V core in Verilog</span>
@@ -618,15 +621,6 @@
             <span class="feat-cta">Read the write-up &rarr;</span>
           </a>
         </div>
-        <a class="hemt3d" href="hemt-gates-3d.html">
-          <video class="hemt3d-media" src="assets/hemt-gates-loop.mp4" poster="assets/hemt-gates-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-          <span class="hemt3d-copy">
-            <span class="hemt3d-tag"><span class="hemt3d-dot"></span>3D &middot; paper under review</span>
-            <span class="hemt3d-title">Three HEMT gates from my paper, in 3D</span>
-            <span class="hemt3d-line">Switch between the recessed, &pi; and N&pi; gates, then move or shorten the gate. Built from the geometry I simulated in Silvaco ATLAS.</span>
-            <span class="feat-cta">Open the 3D model &rarr;</span>
-          </span>
-        </a>
       </div>
 
       <div class="hero-meta">
