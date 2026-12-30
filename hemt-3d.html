@@ -126,6 +126,7 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:18px}
 .tag.hot{border-color:rgba(255,122,61,.55);color:#ffb38f}
 .labels.off .tag:not(.dim){opacity:0}
 .tag .sh{display:none}
+@media (max-width:560px){.viewbar{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 16px);border-radius:18px;gap:2px}.viewbar button{padding:6px 8px;letter-spacing:.02em}}
 @media (max-width:560px){.tag .lg{display:none}.tag .sh{display:inline}.tag.hot{display:none}}
 .tip{position:absolute;z-index:6;pointer-events:none;max-width:260px;padding:8px 10px;background:var(--panel-solid);
   border:1px solid var(--line-c);border-radius:3px;font-size:.72rem;line-height:1.45;color:var(--ink-soft);opacity:0;transition:opacity .15s}
