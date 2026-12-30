@@ -559,6 +559,26 @@
   .research-card{ transition:transform .25s ease, box-shadow .25s ease; }
   .research-card:hover{ transform:translateY(-3px); box-shadow:0 16px 34px -14px rgba(168,103,42,.38); }
 
+  .pub-card{ margin-top:1.1rem; }
+  .pub-badge{ display:inline-block; margin-left:.5rem; padding:.12rem .5rem; border-radius:2px; background:var(--copper); color:var(--paper); font-family:var(--font-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; }
+  .pub-authors{ margin:.2rem 0 .45rem; font-size:.9rem; color:var(--ink-soft); }
+  .pub-me{ color:var(--ink); background:linear-gradient(transparent 62%, rgba(222,156,78,.35) 62%); padding:0 .1rem; }
+  .pub-more{ margin-top:.9rem; border-top:1px dashed var(--line-strong); padding-top:.7rem; }
+  .pub-more summary{ cursor:pointer; font-family:var(--font-mono); font-size:.78rem; color:var(--copper); list-style:none; }
+  .pub-more summary::-webkit-details-marker{ display:none; }
+  .pub-more summary::before{ content:"+ "; }
+  .pub-more[open] summary::before{ content:"\2212 "; }
+  .pub-abs{ font-size:.86rem; color:var(--ink-soft); line-height:1.6; margin:.7rem 0; }
+  .pub-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; margin:.8rem 0; }
+  @media (max-width:640px){ .pub-stats{ grid-template-columns:1fr; } }
+  .pub-stats div{ border:1px solid var(--line); border-radius:3px; padding:.6rem .7rem; background:var(--paper); }
+  .pub-stats b{ display:block; font-family:var(--font-display); font-size:1.3rem; color:var(--copper); }
+  .pub-stats span{ font-size:.74rem; color:var(--ink-faint); }
+  .pub-cite{ font-size:.8rem; color:var(--ink-soft); border-left:2px solid var(--copper); padding:.3rem .7rem; margin:.6rem 0; }
+  .pub-btn{ font-family:var(--font-mono); font-size:.76rem; color:var(--copper); background:none; border:1px solid var(--copper); border-radius:2px; padding:.25rem .65rem; cursor:pointer; }
+  .pub-btn:hover{ background:var(--copper); color:var(--paper); }
+  .pub-more .links{ display:flex; flex-wrap:wrap; gap:.6rem 1.1rem; align-items:center; }
+
 </style>
 
 <a class="skip-link" href="#profile">Skip to content</a>
@@ -696,16 +716,27 @@
         <div class="paper-tag">&#9679;&nbsp; Paper based on this work accepted for oral presentation at ICEEICT 2027 &mdash; see Publications below</div>
       </div>
 
-      <div class="research-card">
-        <div class="rc-eyebrow">Publication &middot; Conference paper</div>
+      <div class="research-card pub-card" id="publication">
+        <div class="rc-eyebrow">Publication &middot; Conference paper <span class="pub-badge">First author</span></div>
         <p class="rc-title">&ldquo;Effect of Gate Architecture and Gate Position on AlGaN/GaN HEMT Characteristics&rdquo;</p>
-        <div class="rc-meta"><b>Fatin Nihal Islam</b> (first author) &nbsp;&middot;&nbsp; 7th International Conference on Electrical Engineering and Information &amp; Communication Technology (ICEEICT 2027), MIST, Dhaka</div>
-        <ul>
-          <li>Accepted for oral presentation (December 2026).</li>
-          <li>Compares recessed, &pi;-shaped and N&pi;-shaped gate structures, and the effect of gate position, using Silvaco ATLAS TCAD simulation.</li>
-          <li>Explore the three simulated structures in the <a href="hemt-gates-3d.html">interactive 3D model</a>.</li>
-        </ul>
-        <div class="paper-tag">&#9679;&nbsp; Accepted &middot; ICEEICT 2027 &middot; Oral presentation</div>
+        <p class="pub-authors"><strong class="pub-me">Fatin Nihal Islam</strong>, Mohammad Irshad Jahangir and Ashraful Ghani Bhuiyan &middot; Dept. of EEE, KUET</p>
+        <div class="rc-meta">7th International Conference on Electrical Engineering and Information &amp; Communication Technology (<b>ICEEICT 2027</b>), MIST, Dhaka &nbsp;&middot;&nbsp; Accepted for oral presentation, December 2026</div>
+        <details class="pub-more">
+          <summary>Abstract, key results and citation</summary>
+          <p class="pub-abs">AlGaN/GaN HEMTs combine high current density with high blocking voltage, which makes them central to high-power RF electronics. A shorter gate is faster but weakens the electrostatic control on which off-state blocking depends, and the gate architecture decides how much of that control remains. This work compares a recessed gate, a &pi;-gate and a field-plated &pi;-gate on one TCAD platform with an identical channel. Gate position is swept between fixed contacts, and gate length with the drift region pinned. The results are comparative trends between structures simulated with the same physical models. Moving the gate towards the source raises transconductance by up to 79% with essentially no change in threshold voltage, subthreshold swing or DIBL. Shortening the gate from 2.00 to 0.50 &micro;m raises DIBL 11.8-fold for the &pi;-gate and 10.8-fold for the field-plated &pi;-gate, and between 1.00 and 0.50 &micro;m their breakdown changes from avalanche to punch-through, where the ionisation-integral criterion still reports 378 V for a device conducting 251 mA/mm. The recessed gate has the lowest DIBL but avalanches first, at 61 V, because its metal edge lies only 8 nm from the channel. The floating field plate roughly halves DIBL, and its position sets the avalanche limit. With each gate 2 V below its own threshold, the field-plated device also has the higher punch-through voltage, by 23 to 27% on a refined mesh with either solver. Simulated breakdown voltages should be reported with their mechanism and solver.</p>
+          <div class="pub-stats">
+            <div><b>+79%</b><span>g<sub>m</sub> from moving the gate to the source</span></div>
+            <div><b>11.8&times;</b><span>DIBL rise for the &pi;-gate, 2.00 &rarr; 0.50 &micro;m</span></div>
+            <div><b>183 V</b><span>avalanche limit of both &pi;-variants</span></div>
+          </div>
+          <p class="pub-cite" id="pubCite">F. N. Islam, M. I. Jahangir, and A. G. Bhuiyan, &ldquo;Effect of gate architecture and gate position on AlGaN/GaN HEMT characteristics,&rdquo; in <i>Proc. 7th Int. Conf. Electr. Eng. Inf. Commun. Technol. (ICEEICT)</i>, Dhaka, Bangladesh, 2027.</p>
+          <div class="links">
+            <button type="button" class="pub-btn" id="pubCiteBtn">Copy citation</button>
+            <a href="hemt-gates-3d.html">Explore the results in 3D &rarr;</a>
+          </div>
+        </details>
+        <div class="paper-tag">&#9679;&nbsp; Accepted &middot; ICEEICT 2027 &middot; Oral presentation &middot; first-author paper</div>
+      </div>
       </div>
 
       <p class="lede" style="margin:1.6rem 0 1.1rem">Two independent studies that extend the thesis toward the rest of semiconductor devices and VLSI. The patch-antenna study is an analytical model, stated as such: no full-wave result is claimed. The RISC-V core is synthesizable RTL, verified in simulation. Each is checked by its own test suite, and CI regenerates every figure.</p>
@@ -1203,6 +1234,18 @@
     });
     lb.addEventListener('click', function(e){ if(e.target !== img) close(); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')) close(); });
+  })();
+
+  // ---- Copy citation ----
+  (function(){
+    var b=document.getElementById('pubCiteBtn'), c=document.getElementById('pubCite');
+    if(!b||!c) return;
+    b.addEventListener('click', function(){
+      var t=c.textContent.replace(/\s+/g,' ').trim();
+      function done(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy citation'; },1800); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){ fallback(); }); } else fallback();
+      function fallback(){ var r=document.createRange(); r.selectNodeContents(c); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); try{document.execCommand('copy'); done();}catch(e){} }
+    });
   })();
 
   // ---- Scroll reveal for sections ----
