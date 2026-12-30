@@ -430,7 +430,8 @@
   .honors .stat{ font-family:var(--font-mono); font-size:.78rem; color:var(--ink-faint); text-align:right; white-space:nowrap; }
 
   /* Honors photo gallery */
-  .gallery{ display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-top:1.6rem; }
+  .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.6rem; }
+  @media (max-width:760px){ .gallery{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:560px){ .gallery{ grid-template-columns:1fr; } }
   .gallery figure{ margin:0; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--panel); }
   .gallery button{ display:block; width:100%; padding:0; border:0; background:var(--panel-2); cursor:zoom-in; }
@@ -603,7 +604,7 @@
         <circle cx="518" cy="26" r="3.4"></circle>
       </svg>
 
-      <p class="lede">Electrical &amp; Electronic Engineering graduate of Khulna University of Engineering &amp; Technology (<strong>CGPA 3.88/4.00</strong>, ranked in the top 5% of the department (6th of 133), four-time Dean&rsquo;s Award recipient). My undergraduate thesis simulates AlGaN/GaN HEMT devices in Silvaco TCAD under Prof. Dr. Ashraful Ghani Bhuiyan; a paper based on this work is currently under peer review. Alongside research, I&rsquo;ve built hands-on projects spanning power electronics, RF/antenna design, electrical services engineering, and embedded firmware in C, and served as Technical Secretary of the IEEE Student Branch at KUET.</p>
+      <p class="lede">Electrical &amp; Electronic Engineering graduate of Khulna University of Engineering &amp; Technology (<strong>CGPA 3.88/4.00</strong>, ranked in the top 5% of the department (6th of 133), four-time Dean&rsquo;s Award recipient). My undergraduate thesis simulates AlGaN/GaN HEMT devices in Silvaco TCAD under Prof. Dr. Ashraful Ghani Bhuiyan; a paper based on this work has been accepted for oral presentation at ICEEICT 2027. Alongside research, I&rsquo;ve built hands-on projects spanning power electronics, RF/antenna design, electrical services engineering, and embedded firmware in C, and served as Technical Secretary of the IEEE Student Branch at KUET.</p>
 
       <div class="stats" id="statsStrip">
         <div class="stat-tile"><span class="stat-num" data-target="3.88" data-decimals="2">0</span><span class="stat-label">CGPA / 4.00</span></div>
@@ -619,17 +620,17 @@
         <a class="hemt3d" href="hemt-gates-3d.html">
           <video class="hemt3d-media" src="assets/hemt-gates-loop.mp4" poster="assets/hemt-gates-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
           <span class="hemt3d-copy">
-            <span class="hemt3d-tag"><span class="hemt3d-dot"></span>3D &middot; paper under review</span>
+            <span class="hemt3d-tag"><span class="hemt3d-dot"></span>3D &middot; paper accepted, ICEEICT 2027</span>
             <span class="hemt3d-title">Three HEMT gates from my paper, in 3D</span>
             <span class="hemt3d-line">Switch between the recessed, &pi; and N&pi; gates, then move or shorten the gate. Built from the geometry I simulated in Silvaco ATLAS.</span>
             <span class="feat-cta">Open the 3D model &rarr;</span>
           </span>
         </a>
         <div class="featured-grid">
-          <a class="feat" href="rv32i-core.html">
-            <span class="feat-tag">Digital design / VLSI</span>
-            <span class="feat-title">RV32I RISC-V core in Verilog</span>
-            <span class="feat-line">Full base ISA, 32 tests, synthesized to 3,918 gates, plus the loop bug verification caught.</span>
+          <a class="feat" href="hemt-design-space.html">
+            <span class="feat-tag">Device physics</span>
+            <span class="feat-title">AlGaN/GaN HEMT design-space search</span>
+            <span class="feat-line">432 designs searched; the Pareto front recovers the power-HEMT design rule on its own.</span>
             <span class="feat-cta">Read the write-up &rarr;</span>
           </a>
           <a class="feat" href="spwm-inverter.html">
@@ -681,7 +682,7 @@
     </section>
 
     <section id="research" class="reveal">
-      <div class="sec-head"><span class="num">03</span><h2>Research &amp; Thesis</h2><span class="rule"></span></div>
+      <div class="sec-head"><span class="num">03</span><h2>Research &amp; Publications</h2><span class="rule"></span></div>
 
       <div class="research-card">
         <div class="rc-eyebrow">Undergraduate Thesis</div>
@@ -692,7 +693,19 @@
           <li>Performing literature review, modelling/simulation, and results analysis with regular supervisor consultation.</li>
           <li>Directly motivated the <a href="hemt-design-space.html">HEMT design-space explorer</a>, which extends the thesis with an independent, open-source analytical model.</li>
         </ul>
-        <div class="paper-tag">&#9679;&nbsp; Paper based on this work &mdash; currently under peer review; results withheld until the review process concludes</div>
+        <div class="paper-tag">&#9679;&nbsp; Paper based on this work accepted for oral presentation at ICEEICT 2027 &mdash; see Publications below</div>
+      </div>
+
+      <div class="research-card">
+        <div class="rc-eyebrow">Publication &middot; Conference paper</div>
+        <p class="rc-title">&ldquo;Effect of Gate Architecture and Gate Position on AlGaN/GaN HEMT Characteristics&rdquo;</p>
+        <div class="rc-meta"><b>Fatin Nihal Islam</b> (first author) &nbsp;&middot;&nbsp; 7th International Conference on Electrical Engineering and Information &amp; Communication Technology (ICEEICT 2027), MIST, Dhaka</div>
+        <ul>
+          <li>Accepted for oral presentation (December 2026).</li>
+          <li>Compares recessed, &pi;-shaped and N&pi;-shaped gate structures, and the effect of gate position, using Silvaco ATLAS TCAD simulation.</li>
+          <li>Explore the three simulated structures in the <a href="hemt-gates-3d.html">interactive 3D model</a>.</li>
+        </ul>
+        <div class="paper-tag">&#9679;&nbsp; Accepted &middot; ICEEICT 2027 &middot; Oral presentation</div>
       </div>
 
       <p class="lede" style="margin:1.6rem 0 1.1rem">Two independent studies that extend the thesis toward the rest of semiconductor devices and VLSI. The patch-antenna study is an analytical model, stated as such: no full-wave result is claimed. The RISC-V core is synthesizable RTL, verified in simulation. Each is checked by its own test suite, and CI regenerates every figure.</p>
@@ -939,6 +952,10 @@
         <figure>
           <button type="button" aria-label="View larger photo"><img src="gallery/eee-graduation-crest-2026.jpg" alt="Fatin receiving the Graduation&rsquo;26 crest at the EEE Department farewell ceremony, KUET" loading="lazy" width="1600" height="1200"></button>
           <figcaption>Receiving the Graduation&rsquo;26 crest at the EEE Department Farewell &amp; Reception Ceremony, KUET, 16 August 2026.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" aria-label="View larger photo"><img src="gallery/eee-farewell-speech-2026.jpg" alt="Fatin speaking at the lectern at the EEE Department Farewell and Reception Ceremony 2026, KUET" loading="lazy" width="1600" height="1200"></button>
+          <figcaption>Speaking at the EEE Department Farewell &amp; Reception Ceremony 2026, KUET, 16 August 2026.</figcaption>
         </figure>
       </div>
 
